@@ -1,4 +1,17 @@
+import { Suspense } from 'react';
 import BusinessForm from '@/components/BusinessForm';
+
+function FormLoading() {
+    return (
+        <div className="animate-pulse space-y-4">
+            <div className="h-10 bg-gray-700 rounded-xl"></div>
+            <div className="h-24 bg-gray-700 rounded-xl"></div>
+            <div className="h-16 bg-gray-700 rounded-xl"></div>
+            <div className="h-10 bg-gray-700 rounded-xl"></div>
+            <div className="h-12 bg-gray-700 rounded-xl"></div>
+        </div>
+    );
+}
 
 export default function NewBusinessPage() {
     return (
@@ -11,7 +24,9 @@ export default function NewBusinessPage() {
             </div>
 
             <div className="bg-gray-900/50 border border-gray-800 rounded-2xl p-6 md:p-8">
-                <BusinessForm />
+                <Suspense fallback={<FormLoading />}>
+                    <BusinessForm />
+                </Suspense>
             </div>
         </div>
     );
